@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_template_form_inherit" model="ir.ui.view">
+        <field name="name">product.template.form.inherit</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='sales']//group[@name='sale']" position="inside">
+                <group string="Support Pack Settings">
+                    <field name="is_prepaid_pack"/>
+                    <field name="pack_hours" invisible="is_prepaid_pack == False" required="is_prepaid_pack == True"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_wallet_transaction_tree" model="ir.ui.view">
+        <field name="name">service.wallet.transaction.tree</field>
+        <field name="model">service.wallet.transaction</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false">
+                <field name="create_date"/>
+                <field name="partner_id"/>
+                <field name="description"/>
+                <field name="hours" sum="Total"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_wallet_history" model="ir.actions.act_window">
+        <field name="name">Wallet Transactions</field>
+        <field name="res_model">service.wallet.transaction</field>
+        <field name="view_mode">tree</field>
+        <field name="domain">[('partner_id', '=', active_id)]</field>
+    </record>
+
+    <record id="view_partner_form_inherit" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="%(action_wallet_history)d" type="action" class="oe_stat_button" icon="fa-clock-o">
+                    <div class="o_stat_info">
+                        <field name="remaining_support_hours" widget="statinfo"/>
+                        <span class="o_stat_text">Support Hours</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

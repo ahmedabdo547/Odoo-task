@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_service_wallet_transaction,service.wallet.transaction,model_service_wallet_transaction,base.group_user,1,1,1,1
+access_log_support_wizard,log.support.wizard,model_log_support_wizard,base.group_user,1,1,1,1

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_log_support_wizard_form" model="ir.ui.view">
+        <field name="name">log.support.wizard.form</field>
+        <field name="model">log.support.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="partner_id"/>
+                    <field name="hours_spent"/>
+                    <field name="description"/>
+                </group>
+                <footer>
+                    <button name="action_log_support" string="Log" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_log_support_wizard" model="ir.actions.act_window">
+        <field name="name">Log Support Hours</field>
+        <field name="res_model">log.support.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_log_support" name="Log Support" parent="sale.sale_order_menu" action="action_log_support_wizard" sequence="20"/>
+</odoo>
